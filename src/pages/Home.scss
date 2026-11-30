@@ -1,0 +1,418 @@
+@use '../styles/tokens' as *;
+
+.hero {
+  position: relative;
+  padding: 3rem 0 4rem;
+
+  @include md {
+    min-height: calc(100svh - 4rem);
+    padding-bottom: 5rem;
+  }
+
+  &__meta {
+    @include label;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: $ink-soft;
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.5rem;
+    line-height: 0.82;
+    font-weight: 400;
+  }
+
+  &__first {
+    font-family: $font-display;
+    font-style: italic;
+    font-size: clamp(6rem, 25vw, 22rem);
+    letter-spacing: -0.03em;
+  }
+
+  // Condensed uppercase outline: the typographic counterpoint to the serif.
+  &__last {
+    align-self: flex-end;
+    margin-top: -0.06em;
+    font-family: $font-sans;
+    font-weight: 900;
+    font-stretch: 62%;
+    text-transform: uppercase;
+    font-size: clamp(4.5rem, 19vw, 17rem);
+    letter-spacing: -0.02em;
+    color: transparent;
+    -webkit-text-stroke: 2px $ink;
+    transition: color 0.5s $ease;
+
+    &:hover {
+      color: $ink;
+    }
+  }
+
+  &__line {
+    max-width: 22ch;
+    margin-top: 2rem;
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    font-weight: 500;
+    font-stretch: 85%;
+
+    em {
+      font-family: $font-display;
+      font-weight: 400;
+      color: $stamp;
+    }
+  }
+
+  &__stamp {
+    margin-top: 1.5rem;
+
+    @include md {
+      position: absolute;
+      right: 4%;
+      bottom: 6rem;
+      margin: 0;
+    }
+  }
+
+  &__photo {
+    width: clamp(9rem, 18vw, 14rem);
+    margin: -3rem 0 0 auto;
+
+    @include md {
+      position: absolute;
+      right: 3%;
+      top: 14%;
+      margin: 0;
+    }
+
+    .polaroid {
+      animation: sway 6s ease-in-out 2s infinite alternate;
+    }
+  }
+
+  &__scroll {
+    @include label;
+    position: absolute;
+    left: 0;
+    bottom: 1.5rem;
+    color: $ink-soft;
+    animation: nudge 1.6s ease-in-out infinite;
+
+    @media (max-width: $bp-md) {
+      display: none;
+    }
+  }
+}
+
+@keyframes sway {
+  to {
+    transform: rotate(calc(var(--tilt) - 3deg));
+  }
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid $line;
+
+  h2 {
+    font-family: $font-sans;
+    font-weight: 800;
+    font-stretch: 62%;
+    text-transform: uppercase;
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 0.9;
+
+    em {
+      font-family: $font-display;
+      font-weight: 400;
+      color: $stamp;
+    }
+  }
+
+  &__link {
+    @include label;
+    &:hover {
+      color: $pen;
+    }
+  }
+}
+
+// ---------- Project stack (scroll showcase) ----------
+.stack {
+  padding: 6rem 0 2rem;
+
+  &__title {
+    font-family: $font-display;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(4.5rem, 16vw, 13rem);
+    line-height: 0.85;
+    letter-spacing: -0.03em;
+
+    em {
+      font-style: normal;
+      color: $stamp;
+    }
+  }
+
+  &__list {
+    margin-top: 3rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Each sheet sticks a little lower than the previous one, so they pile up like paper.
+  &__item {
+    position: sticky;
+    top: calc(var(--header-h) + 0.75rem + var(--i) * 0.9rem);
+    padding-bottom: 2rem;
+  }
+}
+
+.sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'num year'
+    'photo photo'
+    'title title'
+    'summary summary'
+    'tags tags'
+    'cat cat';
+  gap: 0.5rem 1rem;
+  padding: 1.5rem;
+  background: $card;
+  // One elevation only: a soft shadow cast upward onto the sheet below.
+  box-shadow: 0 -10px 28px -16px rgba(28, 26, 22, 0.42), 0 1px 0 rgba(28, 26, 22, 0.06);
+  transform-origin: 50% 0;
+
+  @include md {
+    min-height: min(78svh, 46rem);
+    grid-template-columns: 1fr 1fr auto;
+    grid-template-areas:
+      'num cat year'
+      'title title photo'
+      'summary summary photo'
+      'tags tags photo';
+    align-content: space-between;
+    padding: 2rem 2.5rem;
+  }
+
+  // Each sheet is "placed" on the pile as it scrolls in (where supported).
+  @supports (animation-timeline: view()) {
+    animation: sheet-place linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+
+  &__num,
+  &__cat,
+  &__year {
+    @include label;
+    color: $ink-soft;
+  }
+
+  &__num {
+    grid-area: num;
+    color: $stamp;
+  }
+  &__cat {
+    grid-area: cat;
+  }
+  &__year {
+    grid-area: year;
+    text-align: right;
+  }
+
+  &__title {
+    grid-area: title;
+    align-self: end;
+    font-family: $font-sans;
+    font-weight: 900;
+    font-stretch: 62%;
+    text-transform: uppercase;
+    font-size: clamp(3.2rem, 11vw, 10rem);
+    line-height: 0.82;
+    letter-spacing: -0.02em;
+    transition: color 0.35s $ease;
+  }
+
+  &__summary {
+    grid-area: summary;
+    max-width: 28ch;
+    font-family: $font-display;
+    font-style: italic;
+    font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+    line-height: 1.15;
+  }
+
+  &__tags {
+    grid-area: tags;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+
+  &__photo {
+    grid-area: photo;
+
+    // Covers are wide mockups: show them whole instead of cropping to a square.
+    .polaroid__photo {
+      aspect-ratio: 4 / 3;
+      background-color: $paper-2;
+
+      img {
+        object-fit: contain;
+      }
+    }
+
+    width: min(62%, 15rem);
+    justify-self: end;
+    margin: 1rem 0 1.5rem;
+    transition: transform 0.5s $ease;
+
+    @include md {
+      width: clamp(12rem, 22vw, 20rem);
+      align-self: center;
+      margin: 0;
+    }
+  }
+
+  &:hover,
+  &:focus-visible {
+    .sheet__title {
+      color: $wine;
+    }
+    .sheet__photo {
+      transform: rotate(0deg) translateY(-8px) scale(1.03);
+    }
+  }
+}
+
+@keyframes sheet-place {
+  from {
+    transform: translateY(12%) rotate(-2.5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+
+// ---------- Manifesto ----------
+.manifesto {
+  padding: 8rem 0 4rem;
+
+  &__quote {
+    max-width: 18ch;
+    font-family: $font-display;
+    font-size: clamp(2.4rem, 6.5vw, 5.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+
+    em {
+      color: $wine;
+    }
+  }
+
+  &__body {
+    display: grid;
+    gap: 3rem;
+    margin-top: 4rem;
+    align-items: center;
+
+    @include md {
+      grid-template-columns: minmax(12rem, 18rem) 1fr;
+      gap: 5rem;
+      padding-left: 8%;
+    }
+  }
+
+  &__text {
+    max-width: 38ch;
+
+    p {
+      font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+      line-height: 1.5;
+      color: $ink-soft;
+    }
+  }
+}
+
+.link-arrow {
+  @include label;
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid currentColor;
+  transition: color 0.2s $ease, letter-spacing 0.3s $ease;
+
+  &:hover {
+    color: $wine;
+    letter-spacing: 0.14em;
+  }
+}
+
+// ---------- Tools: a typographic index instead of logo cards ----------
+.tools {
+  padding: 4rem 0 2rem;
+
+  &__list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid $line;
+
+    @include md {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 2.5rem;
+    }
+    @include lg {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    li {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid $line;
+    }
+  }
+
+  &__name {
+    font-weight: 700;
+    font-stretch: 75%;
+    text-transform: uppercase;
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    line-height: 1;
+    transition: color 0.25s $ease, transform 0.3s $ease;
+  }
+
+  &__use {
+    font-family: $font-display;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: $ink-soft;
+  }
+
+  li:hover .tools__name {
+    color: $wine;
+    transform: translateX(0.4rem);
+  }
+}

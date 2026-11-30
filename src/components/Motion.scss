@@ -1,0 +1,242 @@
+@use '../styles/tokens' as *;
+
+// Letter-by-letter entrance used in big headings.
+.split {
+  display: inline;
+
+  &__word {
+    display: inline-block;
+    overflow: hidden;
+    // Room for descenders and italic overhang so letters aren't clipped.
+    padding: 0.18em 0.06em 0.12em 0;
+    margin: -0.18em -0.06em -0.12em 0;
+    vertical-align: top;
+  }
+
+  &__char {
+    display: inline-block;
+    transform: translateY(105%) rotate(6deg);
+    animation: char-in 0.9s $ease forwards;
+    animation-delay: var(--d, 0ms);
+  }
+}
+
+@keyframes char-in {
+  to {
+    transform: none;
+  }
+}
+
+// Generic scroll reveal. Optional data-reveal values change the motion.
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(2.5rem);
+  transition: opacity 0.8s $ease, transform 0.9s $ease;
+  transition-delay: var(--rd, 0ms);
+
+  &[data-reveal='drop'] {
+    transform: translateY(-3rem) rotate(-8deg);
+  }
+  &[data-reveal='left'] {
+    transform: translateX(-3rem);
+  }
+  // Ink wipe for the manifesto: the line is "written" left to right.
+  &[data-reveal='wipe'] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  &[data-reveal='wipe'].is-in {
+    clip-path: inset(0 0 0 0);
+  }
+
+  &.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.marquee {
+  overflow: hidden;
+  padding: 1.1rem 0;
+  border-block: 2px solid $ink;
+  background: $paper;
+
+  &__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 32s linear infinite;
+  }
+
+  &--reverse &__track {
+    animation-direction: reverse;
+  }
+
+  &:hover &__track {
+    animation-play-state: paused;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+    font-family: $font-sans;
+    font-weight: 800;
+    font-stretch: 62%;
+    text-transform: uppercase;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    line-height: 1;
+
+    &:nth-child(even) {
+      font-family: $font-display;
+      font-weight: 400;
+      font-style: italic;
+      font-stretch: normal;
+      text-transform: none;
+    }
+  }
+
+  &__star {
+    width: 0.42em;
+    height: 0.42em;
+    color: $stamp;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) rotate(var(--r, -10deg));
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.94) rotate(var(--r, -10deg));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--r, -10deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split__char,
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .marquee__track,
+  .greeting__word {
+    animation: none;
+  }
+}
+
+// Small pill used for project tags (cream from the Figma palette).
+.tag {
+  @include label;
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: $cream;
+  color: $ink-soft;
+  font-size: 0.66rem;
+}
+
+.greeting {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+
+  &__word {
+    display: inline-block;
+    animation: greet 2.2s $ease both;
+  }
+}
+
+@keyframes greet {
+  0% {
+    transform: translateY(100%);
+  }
+  15%,
+  85% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+// ---------- Custom cursor: the red dot from the logo ----------
+.has-cursor-dot,
+.has-cursor-dot * {
+  cursor: none !important;
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  &.is-visible {
+    opacity: 1;
+  }
+
+  span {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background: $wine;
+    transition: width 0.3s $ease, height 0.3s $ease, margin 0.3s $ease, background-color 0.3s $ease,
+      border-color 0.3s $ease, transform 0.15s ease;
+    border: 1.5px solid transparent;
+  }
+
+  // Over links: a hollow ring, so the text underneath stays readable.
+  &.is-hover span {
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    background: rgba($wine, 0.08);
+    border-color: $wine;
+  }
+
+  &.is-dark span {
+    background: $cream;
+  }
+  &.is-dark.is-hover span {
+    background: rgba($cream, 0.1);
+    border-color: $cream;
+  }
+
+  // Shaken: the dot grows 3x so it's easy to spot, then settles back.
+  &.is-shake span {
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    transition-duration: 0.25s;
+  }
+
+  &.is-down span {
+    transform: scale(0.8);
+  }
+}
+
+// Keep the native caret where people type.
+.has-cursor-dot input,
+.has-cursor-dot textarea {
+  cursor: text !important;
+}

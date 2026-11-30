@@ -1,0 +1,25 @@
+@use '../styles/tokens' as *;
+
+.stamp {
+  @include label;
+  display: inline-block;
+  padding: 0.4rem 0.7rem;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  color: $stamp;
+  font-weight: 500;
+  font-size: 0.78rem;
+  background: rgba(242, 237, 227, 0.75);
+  // Worn ink: tiny holes punched by a dotted mask.
+  mask-image: radial-gradient(circle, transparent 0 0.6px, #000 1.2px);
+  mask-size: 4px 4px;
+  opacity: 0.92;
+  white-space: nowrap;
+  transform: rotate(var(--r, -8deg));
+
+  &--animated {
+    opacity: 0;
+    animation: stamp-in 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) forwards;
+    animation-delay: var(--sd, 0ms);
+  }
+}

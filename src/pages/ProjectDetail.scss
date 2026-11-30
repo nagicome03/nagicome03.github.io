@@ -1,0 +1,231 @@
+@use '../styles/tokens' as *;
+
+.case {
+  padding-top: 2.5rem;
+
+  &__back {
+    @include label;
+    &:hover {
+      color: $wine;
+    }
+  }
+
+  &__head {
+    margin-top: 2.5rem;
+  }
+
+  &__file {
+    @include label;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: $wine;
+  }
+
+  &__title {
+    margin-top: 0.75rem;
+    font-family: $font-sans;
+    font-weight: 900;
+    font-stretch: 62%;
+    text-transform: uppercase;
+    font-size: clamp(3.5rem, 14vw, 12rem);
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+  }
+
+  &__client {
+    margin-top: 1rem;
+    font-family: $font-display;
+    font-style: italic;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+  }
+
+  &__cover {
+    margin-top: 4rem;
+
+    .polaroid__photo {
+      aspect-ratio: 16 / 10;
+      background-color: $paper-2;
+
+      img {
+        object-fit: contain;
+      }
+    }
+  }
+
+  &__about {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 6rem;
+
+    @include md {
+      grid-template-columns: 14rem 1fr;
+      column-gap: 3rem;
+
+      > :not(.case__label) {
+        grid-column: 2;
+      }
+    }
+  }
+
+  &__label {
+    @include label;
+    color: $wine;
+  }
+
+  &__summary {
+    max-width: 38ch;
+    font-family: $font-display;
+    font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+    line-height: 1.2;
+  }
+
+  // Typed index-card metadata.
+  &__meta {
+    display: grid;
+    margin: 1rem 0 0;
+    background: $card;
+    box-shadow: $shadow-paper;
+
+    @include md {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    div {
+      padding: 1rem 1.25rem;
+      border-left: 2px solid rgba($wine, 0.5);
+    }
+
+    dt {
+      @include label;
+      color: $ink-soft;
+    }
+
+    dd {
+      margin: 0.25rem 0 0;
+      font-family: $font-mono;
+    }
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  // Design process as a big numbered typographic row.
+  &__process {
+    display: grid;
+    margin: 7rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid $ink;
+
+    @include md {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    li {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid $line;
+      font-weight: 800;
+      font-stretch: 62%;
+      text-transform: uppercase;
+      font-size: clamp(1.6rem, 2.5vw, 2.6rem);
+      line-height: 1;
+
+      @include md {
+        border-bottom: 0;
+        border-right: 1px solid $line;
+        padding: 1.5rem 1rem 1.5rem 0;
+      }
+
+      span {
+        @include label;
+        display: block;
+        margin-bottom: 0.6rem;
+        color: $wine;
+      }
+    }
+  }
+
+  &__highlights {
+    margin-top: 6rem;
+
+    ul {
+      display: grid;
+      gap: 1.25rem;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+
+      @include md {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    li {
+      padding: 1.5rem;
+      background: $card;
+      box-shadow: $shadow-paper;
+      background-image: repeating-linear-gradient(transparent 0 1.9rem, rgba($pen, 0.12) 1.9rem calc(1.9rem + 1px));
+    }
+
+    h3 {
+      font-family: $font-display;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.8rem;
+      line-height: 1.1;
+    }
+
+    p {
+      margin-top: 0.5rem;
+      color: $ink-soft;
+    }
+  }
+
+  &__video {
+    margin: 6rem 0 0;
+    padding: 0.8rem 0.8rem 0;
+    background: $card;
+    box-shadow: $shadow-paper;
+
+    video {
+      display: block;
+      width: 100%;
+      max-height: 80svh;
+      background: $ink;
+    }
+
+    figcaption {
+      padding: 0.7rem 0.2rem 0.9rem;
+      font-family: $font-display;
+      font-style: italic;
+      font-size: 1.35rem;
+    }
+  }
+
+  &__next {
+    display: block;
+    margin-top: 7rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid $ink;
+    font-family: $font-display;
+    font-style: italic;
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    line-height: 1;
+
+    span {
+      @include label;
+      display: block;
+      font-style: normal;
+      margin-bottom: 0.5rem;
+    }
+
+    &:hover {
+      color: $wine;
+    }
+  }
+}

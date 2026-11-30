@@ -1,0 +1,290 @@
+@use '../styles/tokens' as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: $paper;
+  padding-top: 1rem;
+
+  &__inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 2px solid $ink;
+
+    @media (max-width: $bp-md) {
+      flex-wrap: wrap;
+    }
+  }
+
+  &__mark {
+    display: block;
+    padding-bottom: 0.55rem;
+
+    img {
+      display: block;
+      width: auto;
+      height: 2.1rem;
+      transition: transform 0.35s $ease;
+    }
+
+    &:hover img {
+      transform: rotate(-4deg) scale(1.05);
+    }
+  }
+
+}
+
+// Language switcher: tiny typewriter codes, the active one stamped in wine.
+.langs {
+  display: flex;
+  gap: 0.15rem;
+  margin: 0 1rem 0.55rem auto;
+
+  &__btn {
+    @include label;
+    padding: 0.2rem 0.35rem;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: none;
+    color: $ink-soft;
+    cursor: pointer;
+    transition: color 0.2s $ease, border-color 0.2s $ease;
+
+    &:hover {
+      color: $ink;
+    }
+
+    &.is-active {
+      color: $wine;
+      border-color: currentColor;
+      transform: rotate(-4deg);
+    }
+  }
+
+  // On phones: logo and language codes share the first row, tabs take the second.
+  @media (max-width: $bp-md) {
+    margin: 0 0 0.4rem auto;
+    align-self: center;
+  }
+}
+
+// ---------- Desktop: the header becomes a fixed rail on the right ----------
+// Like a file drawer seen from the side: a vertical rule with folder tabs hanging
+// off it, labels written top to bottom. Phones keep the top bar.
+$rail-w: 4.75rem;
+
+@include md {
+  body {
+    padding-right: $rail-w;
+  }
+
+  .site-header {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: $rail-w;
+    padding: 1.25rem 0 1.5rem;
+
+    &__inner {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 1.5rem;
+      border-bottom: 0;
+      border-left: 2px solid $ink;
+    }
+
+    &__mark {
+      order: 3;
+      margin-top: auto;
+      align-self: center;
+      padding: 0;
+
+      img {
+        height: auto;
+        width: 3.1rem;
+      }
+    }
+
+    .langs {
+      order: 1;
+      flex-direction: column;
+      align-self: center;
+      align-items: center;
+      gap: 0.3rem;
+      margin: 0;
+    }
+
+    .tabs {
+      order: 2;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-top: auto;
+      // Sit on the rule: overlap the 2px border.
+      margin-left: -2px;
+    }
+
+    .tabs__tab {
+      writing-mode: vertical-rl;
+      padding: 1.1rem 0.5rem;
+      border: 2px solid $ink;
+      border-left: 0;
+      border-radius: 0 8px 8px 0;
+      transform: none;
+
+      // Pull the folder out of the drawer a little.
+      &:hover {
+        transform: translateX(4px);
+      }
+
+      &.active {
+        transform: none;
+
+        // Cover the rule so the active tab looks attached to the page.
+        &::after {
+          inset: 0 auto 0 -4px;
+          width: 4px;
+          height: auto;
+        }
+      }
+    }
+  }
+}
+
+// Navigation styled as file-folder tabs sitting on the header rule.
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+
+  @media (max-width: $bp-md) {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  &__tab {
+    @include label;
+    position: relative;
+    padding: 0.55rem 0.6rem 0.45rem;
+    font-size: 0.66rem;
+    white-space: nowrap;
+    background: $paper-2;
+    border: 2px solid $ink;
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    transform: translateY(4px);
+    transition: transform 0.25s $ease, background 0.25s $ease;
+
+    &:hover {
+      transform: translateY(0);
+    }
+
+    &.active {
+      background: $kraft;
+      transform: translateY(2px);
+      // Cover the header rule so the active tab looks attached to the page.
+      &::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 -4px;
+        height: 4px;
+        background: $kraft;
+      }
+    }
+
+    @include md {
+      padding-inline: 1.2rem;
+      font-size: 0.72rem;
+    }
+  }
+}
+
+.site-footer {
+  margin-top: 8rem;
+  padding: 4rem 0 2rem;
+  background: $ink;
+  color: $paper;
+
+  &__question {
+    max-width: 30ch;
+    font-family: $font-display;
+    font-style: italic;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    line-height: 1.15;
+    color: $warm-grey;
+  }
+
+  &__cta {
+    display: inline-block;
+    margin: 1rem 0 3rem;
+    font-family: $font-sans;
+    font-weight: 800;
+    font-stretch: 62%;
+    text-transform: uppercase;
+    font-size: clamp(5rem, 20vw, 16rem);
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    transition: color 0.3s $ease;
+
+    em {
+      font-family: $font-display;
+      font-weight: 400;
+      font-stretch: normal;
+      color: $stamp;
+    }
+
+    &:hover {
+      color: $cream;
+    }
+  }
+
+  &__cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba($paper, 0.2);
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    a {
+      color: $warm-grey;
+      transition: color 0.2s $ease;
+
+      &:hover {
+        color: $cream;
+      }
+    }
+  }
+
+  &__label {
+    @include label;
+    margin-bottom: 0.4rem;
+    color: $kraft;
+  }
+
+  // Logo inverted for the dark footer; hue-rotate keeps the wine dot red.
+  &__logo {
+    display: block;
+    width: clamp(7rem, 14vw, 10rem);
+    height: auto;
+    margin: 3rem auto 0;
+    filter: invert(1) hue-rotate(180deg);
+    opacity: 0.9;
+  }
+
+  &__place {
+    @include label;
+    margin-left: auto;
+    align-self: flex-end;
+    opacity: 0.6;
+  }
+}

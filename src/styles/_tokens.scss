@@ -1,0 +1,44 @@
+// Design tokens: one place to tune the "office archive" look.
+$paper: #f2ede3;
+$paper-2: #e9e2d4;
+$card: #fbf9f4;
+$kraft: #d6b27c;
+$kraft-dark: #b98f55;
+$ink: #1c1a16;
+$ink-soft: #5d574c;
+// Brand colors from the Figma design.
+$wine: #661511;
+$cream: #f3ecc2;
+$warm-grey: #c8c1b9;
+$stamp: #a3231b;
+$pen: #2f4fd1;
+$line: rgba(28, 26, 22, 0.14);
+
+$font-display: 'Instrument Serif', 'Times New Roman', serif;
+$font-sans: 'Archivo', system-ui, sans-serif;
+$font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+$ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+$shadow-paper: 0 1px 0 rgba(0, 0, 0, 0.04), 0 10px 24px -12px rgba(28, 26, 22, 0.35);
+
+$bp-md: 760px;
+$bp-lg: 1100px;
+
+@mixin md {
+  @media (min-width: $bp-md) {
+    @content;
+  }
+}
+@mixin lg {
+  @media (min-width: $bp-lg) {
+    @content;
+  }
+}
+
+// Small uppercase typewriter label used on tabs, stamps and metadata.
+@mixin label {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

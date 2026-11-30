@@ -1,0 +1,98 @@
+@use 'tokens' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  // Height of the sticky header; sticky content below it offsets by this.
+  --header-h: 6.9rem;
+
+  @include md {
+    --header-h: 0rem;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: $paper;
+  // Subtle paper grain made with layered gradients, no image request.
+  background-image:
+    radial-gradient(rgba(28, 26, 22, 0.035) 1px, transparent 1px),
+    radial-gradient(rgba(28, 26, 22, 0.025) 1px, transparent 1px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 5px;
+  color: $ink;
+  caret-color: $wine;
+  scrollbar-color: $kraft-dark $paper;
+  font-family: $font-sans;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid $wine;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: $wine;
+  color: $cream;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 1240px);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Condensed caps make the space glyph very narrow; open it up a little.
+.sheet__title,
+.case__title,
+.index__title,
+.about__file-title,
+.about__title,
+.drawer__title,
+.archive__title,
+.section-head h2 {
+  word-spacing: 0.12em;
+}
